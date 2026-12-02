@@ -25,7 +25,7 @@ if('serviceWorker' in navigator){
     --bg:#edf2f8; --surface:#ffffff; --fill:rgba(118,118,128,.12); --fill2:rgba(118,118,128,.08);
     --ink:#1d1d1f; --ink2:#5f6670; --ink3:#99a0aa; --line:rgba(30,50,80,.10);
     --accent:#0078C0; --accent-ink:#ffffff;
-    --sel:#0078C0; --sel-ink:#ffffff;
+    --sel:#0078C0; --sel-ink:#000000; --sel-bg:#cde7f8;
     --green:#1e7a44; --green-bg:rgba(226,246,234,.86);
     --blue:#0078C0; --blue-bg:rgba(226,240,251,.86);
     --violet:#5b4b9a; --violet-bg:rgba(239,236,250,.86);
@@ -49,7 +49,7 @@ if('serviceWorker' in navigator){
       --bg:#05070b; --surface:#1c1c1e; --fill:rgba(118,118,128,.24); --fill2:rgba(118,118,128,.16);
       --ink:#f5f5f7; --ink2:#a3a8b0; --ink3:#6b7079; --line:rgba(255,255,255,.12);
       --accent:#2f9be0; --accent-ink:#ffffff;
-      --sel:#2f9be0; --sel-ink:#ffffff;
+      --sel:#2f9be0; --sel-ink:#000000; --sel-bg:#a9d6f5;
       --green:#45d483; --green-bg:rgba(17,48,31,.72);
       --blue:#5ab6f0; --blue-bg:rgba(14,38,56,.72);
       --violet:#b3a6f3; --violet-bg:rgba(34,29,59,.72);
@@ -70,7 +70,7 @@ if('serviceWorker' in navigator){
       --bg:#05070b; --surface:#1c1c1e; --fill:rgba(118,118,128,.24); --fill2:rgba(118,118,128,.16);
       --ink:#f5f5f7; --ink2:#a3a8b0; --ink3:#6b7079; --line:rgba(255,255,255,.12);
       --accent:#2f9be0; --accent-ink:#ffffff;
-      --sel:#2f9be0; --sel-ink:#ffffff;
+      --sel:#2f9be0; --sel-ink:#000000; --sel-bg:#a9d6f5;
       --green:#45d483; --green-bg:rgba(17,48,31,.72);
       --blue:#5ab6f0; --blue-bg:rgba(14,38,56,.72);
       --violet:#b3a6f3; --violet-bg:rgba(34,29,59,.72);
@@ -118,10 +118,11 @@ if('serviceWorker' in navigator){
   /* Botoncitos dentro del vidrio */
   .chip{background-color:var(--g-chip);background-image:linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,0) 55%);
     border:1px solid var(--edge);box-shadow:inset 0 1px 0 var(--rim),0 1px 2px rgba(20,40,80,.06)}
+  /* Seleccionado: celeste claro, borde azul y letra negra en negrita */
   .chip.active,.bbtn.active,.pill.active,.sbtn.active{
-    background-color:var(--sel);color:var(--sel-ink);border-color:transparent;
-    background-image:linear-gradient(180deg,rgba(255,255,255,.34) 0%,rgba(255,255,255,.06) 48%,rgba(255,255,255,0) 52%,rgba(255,255,255,.12) 100%);
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(0,0,0,.12),0 6px 18px color-mix(in srgb,var(--sel) 38%,transparent);
+    background-color:var(--sel-bg);color:var(--sel-ink);font-weight:800;border:2px solid var(--sel);
+    background-image:linear-gradient(180deg,rgba(255,255,255,.55) 0%,rgba(255,255,255,.12) 50%,rgba(255,255,255,0) 52%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 4px 14px rgba(0,120,192,.28);
     animation:lens .55s var(--pop)}
 
   /* Toque: lo que se presiona cede y rebota, como en iOS */
@@ -194,8 +195,9 @@ if('serviceWorker' in navigator){
   .mrow{display:flex;align-items:center;gap:10px;min-height:46px;padding:10px 14px 10px 16px;border-radius:14px;
     text-align:left;font-size:14.5px;color:var(--ink)}
   .mname{flex:1;min-width:0}
-  .mrow.active{background-color:color-mix(in srgb,var(--accent) 12%,var(--g-chip-hover));border-color:color-mix(in srgb,var(--accent) 35%,transparent)}
-  .mrow.active .mname{font-weight:650}
+  .mrow.active{background-color:var(--sel-bg);border:2px solid var(--sel);color:var(--sel-ink)}
+  .mrow.active .mname{font-weight:800;color:var(--sel-ink)}
+  .mrow.active .chk{color:var(--sel-ink)}
   .promo{flex:none;font-size:11px;font-weight:700;color:var(--star);
     background:color-mix(in srgb,var(--star) 12%,transparent);padding:3px 8px;border-radius:9px;letter-spacing:.01em}
   .chk{flex:none;color:var(--accent);opacity:0;transform:scale(.5);transition:opacity .2s,transform .4s var(--pop)}
@@ -417,7 +419,7 @@ if('serviceWorker' in navigator){
       background:var(--g-chip);border:1px solid var(--edge);box-shadow:inset 0 1px 0 var(--rim)}
     .mrow{border-radius:0;box-shadow:none;border:none;background-image:none;background-color:transparent;min-height:50px;font-size:15.5px;position:relative}
     .mrow+.mrow::before{content:"";position:absolute;top:0;left:16px;right:0;height:1px;background:var(--line)}
-    .mrow.active{background-color:color-mix(in srgb,var(--accent) 12%,transparent)}
+    .mrow.active{background-color:var(--sel-bg);border:none;box-shadow:inset 4px 0 0 var(--sel)}
     .size-grid{grid-template-columns:repeat(3,1fr)}
     .sbtn{height:50px;font-size:15px}
     .rcard{padding:16px 14px;border-radius:28px}
@@ -634,15 +636,15 @@ if('serviceWorker' in navigator){
       <summary><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>Cómo se calculan los precios</summary>
       <ul>
         <li><b>Costo</b> = Lista −15% (Inducol, King Koil, Nativa, Mussa). Respaldos: sin descuento.</li>
-        <li><b>Cannon</b> = Lista ÷ 1,21 (IVA) con −10% −10% −10%. Clásico, Lyon, almohadas y accesorios: sin descuento.</li>
-        <li><b>Promo Cannon</b> = −15% adicional en S. Lujo, Princess 23, Exclusive, Exclusive Europillow, Renovation y Renovation Euro Pillow. Bases sommier: −10% y luego −15% adicionales.</li>
+        <li><b>Cannon</b> = Lista ÷ 1,21 (IVA), con descuentos encadenados: colchones y bases −10% −10% −10% −10% · Tropical, almohadas y mascotas −10% −10% −10% · Clásico y Clásico Plus −10% · Lyon, Compac Plus, cuñas y Skin Top sin descuento.</li>
+        <li><b>Promo Cannon</b> = −15% adicional en S. Lujo, Princess 23, Exclusive, Exclusive Europillow, Renovation, Renovation Euro Pillow y bases sommier.</li>
         <li><b>Contado</b> = Costo × 1,64 · Almohadas × 1,80 · Respaldos × 1,70.</li>
         <li><b>Sin Factura</b> = Contado ÷ 1,105.</li>
         <li><b>6 cuotas</b> = Contado × 1,20 · <b>12 cuotas</b> = Contado × 1,37.</li>
         <li>Los precios de venta se redondean a $1.000.</li>
       </ul>
     </details>
-    <p class="foot">Inducol, King Koil, Nativa y Mussa: lista Nº2608 + aumento 05/11/26 · Cannon: sep-26 + promo 15% · Respaldos: sep-26 · Precios con IVA incluido.</p>
+    <p class="foot">Inducol, King Koil, Nativa y Mussa: lista Nº2608 + aumentos 05/11/26 y 01/12/26 · Cannon: sep-26 + descuentos 26/11/26 + promo 15% · Respaldos: sep-26 · Precios con IVA incluido.</p>
   </div>
 
   <div class="sheet-backdrop" onclick="closeSheet()"></div>
@@ -708,107 +710,107 @@ if('serviceWorker' in navigator){
 const DATA={
   INDUCOL:{label:"Inducol",c:"#2d6a1f",bg:"#eaf5e8",t:"#173404",cats:{
     "Colchones Resorte":{sz:["80×190","90×190","100×190","130×190","140×190","150×190","160×200","180×200","200×200"],prods:[
-      {n:"Pocket Extra Comfort",p:[310795,340122,373663,482853,508142,544788,597902,683197,744885]},
-      {n:"Pocket Firm",p:[287962,315248,346749,449828,470854,505477,554216,654466,709415]},
-      {n:"Pravia",p:[254405,282652,304439,387128,405129,443373,473995,null,null]},
-      {n:"April",p:[225794,247261,267504,338768,355899,384804,414698,null,null]},
-      {n:"Onix",p:[208729,229150,248400,316646,332511,361660,388644,null,null]},
-      {n:"Imperial",p:[166398,182256,196998,250049,262931,284626,null,null,null]},
+      {n:"Pocket Extra Comfort",p:[321673,352026,386741,499753,525927,563856,618829,707109,770956]},
+      {n:"Pocket Firm",p:[298041,326282,358885,465572,487334,523169,573614,677372,734245]},
+      {n:"Pravia",p:[263309,292545,315094,400677,419309,458891,490585,null,null]},
+      {n:"April",p:[233697,255915,276867,350625,368355,398272,429212,null,null]},
+      {n:"Onix",p:[216035,237170,257094,327729,344149,374318,402247,null,null]},
+      {n:"Imperial",p:[172222,188635,203893,258801,272134,294588,null,null,null]},
     ]},
     "Colchones Espuma":{sz:["80×190","90×190","100×190","130×190","140×190","150×190","160×200","180×200","200×200"],prods:[
-      {n:"Nimbus Firm 26cm",p:[313896,359918,389538,495540,525159,572185,618837,712024,770509]},
-      {n:"Nimbus Visco 27cm",p:[373866,426999,462854,587692,623547,676922,729847,835726,906712]},
-      {n:"Cardiel 24cm",p:[308329,347283,380045,506785,516086,595048,610239,694143,758150]},
-      {n:"Aural 29cm",p:[296499,339998,368589,484295,498537,569381,589117,707636,739827]},
-      {n:"Línea Dorada 20cm",p:[186597,208114,229921,294761,316567,338181,372961,null,null]},
-      {n:"Línea Dorada 24cm",p:[218042,243348,268945,345152,370748,396150,437918,null,null]},
-      {n:"Línea Dorada Premium 26cm",p:[235373,262835,290586,373261,401013,428571,474436,null,null]},
-      {n:"Limay Enrollado 22cm",p:[197123,224399,245001,314894,311269,360126,362460,403447,441352]},
-      {n:"Clásico 20cm",p:[135486,151047,166892,213858,229702,245357,null,null,null]},
-      {n:"Clásico 23cm",p:[150950,168357,186049,238554,256245,273748,null,null,null]},
-      {n:"Family 14cm",p:[92607,null,null,null,null,null,null,null,null]},
-      {n:"Family 18cm",p:[116797,130410,144024,193605,198476,null,null,null,null]},
-      {n:"Family Plus 18cm",p:[128790,null,null,null,219099,null,null,null,null]},
-      {n:"Standard No Tejida 13cm",p:[70474,79150,87442,112317,120610,null,null,null,null]},
-      {n:"Standard No Tejida 17cm",p:[88960,99490,110018,141606,152136,null,null,null,null]},
-      {n:"Standard Sábana 13cm",p:[76187,85763,94645,121292,130174,null,null,null,null]},
-      {n:"Standard Sábana 17cm",p:[94982,106102,117221,150581,161700,null,null,null,null]},
+      {n:"Nimbus Firm 26cm",p:[324882,372515,403172,512884,543540,592211,640496,736945,797477]},
+      {n:"Nimbus Visco 27cm",p:[386951,441944,479054,608261,645371,700614,755392,864976,938447]},
+      {n:"Cardiel 24cm",p:[319121,359438,393347,524522,534149,615875,631597,718438,784685]},
+      {n:"Aural 29cm",p:[306876,351898,381490,501245,515986,589309,609736,732403,765721]},
+      {n:"Línea Dorada 20cm",p:[203391,226844,250614,321289,345058,368617,406527,null,null]},
+      {n:"Línea Dorada 24cm",p:[237666,265249,293150,376216,404115,431804,477331,null,null]},
+      {n:"Línea Dorada Premium 26cm",p:[256557,286490,316739,406854,437104,467142,517135,null,null]},
+      {n:"Limay Enrollado 22cm",p:[214864,244595,267051,343234,339283,392537,395081,439757,481074]},
+      {n:"Clásico 20cm",p:[140228,156334,172733,221343,237742,253944,null,null,null]},
+      {n:"Clásico 23cm",p:[156233,174249,192561,246903,265214,283329,null,null,null]},
+      {n:"Family 14cm",p:[95848,null,null,null,null,null,null,null,null]},
+      {n:"Family 18cm",p:[120885,134974,149065,200381,205423,null,null,null,null]},
+      {n:"Family Plus 18cm",p:[133298,null,null,null,226767,null,null,null,null]},
+      {n:"Standard No Tejida 13cm",p:[72941,81920,90502,116248,124831,null,null,null,null]},
+      {n:"Standard No Tejida 17cm",p:[92074,102972,113869,146562,157461,null,null,null,null]},
+      {n:"Standard Sábana 13cm",p:[78854,88765,97958,125537,134730,null,null,null,null]},
+      {n:"Standard Sábana 17cm",p:[98306,109816,121324,155851,167360,null,null,null,null]},
     ]},
     "Sommiers":{sz:["80×190","90×190","100×190","130×190","140×190","150×190","160×200","180×200","200×200"],prods:[
-      {n:"Inducol Plegable",p:[136272,null,null,null,245613,null,null,null,null]},
-      {n:"Inducol Blanco-Gris",p:[136272,143012,152878,181776,186479,196605,272494,285953,305942]},
-      {n:"Imperial",p:[131369,137912,147545,175756,180282,190173,null,null,null]},
+      {n:"Inducol Plegable",p:[141042,null,null,null,254209,null,null,null,null]},
+      {n:"Inducol Blanco-Gris",p:[141042,148017,158229,188138,193006,203486,282031,295961,316650]},
+      {n:"Imperial",p:[135967,142739,152709,181907,186592,196829,null,null,null]},
     ]},
     "Conjuntos":{sz:["90×190","100×190/200"],prods:[
-      {n:"Agra Espuma 20cm",p:[604592,673588]},
-      {n:"Agra Resorte",p:[608934,684542]},
+      {n:"Agra Espuma 20cm",p:[625753,697164]},
+      {n:"Agra Resorte",p:[630247,708501]},
     ]},
     "Kids":{sz:["Navi Plush","Atik","Infantil"],prods:[
-      {n:"0.60×1.20×0.09",p:[50694,34294,38877]},
-      {n:"0.65×0.97×0.09",p:[45973,33134,36849]},
-      {n:"0.80×1.40×0.09",p:[71402,49957,57335]},
-      {n:"0.80×1.90×0.18",p:[128910,105696,null]},
+      {n:"0.60×1.20×0.09",p:[52468,35494,40238]},
+      {n:"0.65×0.97×0.09",p:[47582,34294,38139]},
+      {n:"0.80×1.40×0.09",p:[73901,51705,59342]},
+      {n:"0.80×1.90×0.18",p:[133422,109395,null]},
     ]},
     "Almohadas París":{mk:1.80,sz:["65","70","80","90","100","130","140"],prods:[
-      {n:"París",p:[12254,13139,14910,16681,18451,23764,25534]},
+      {n:"París",p:[12683,13599,15432,17265,19097,24596,26428]},
     ]},
   }},
   KING_KOIL:{label:"King Koil",c:"#8b1a1a",bg:"#fbeaf0",t:"#4b1528",cats:{
     "World Edition":{sz:["80×190","90×190","100×190","130×190","140×190","150×190","160×200","180×200","200×200"],prods:[
-      {n:"Irlanda",p:[236963,261979,282223,357522,375725,406998,436589,507399,544895]},
-      {n:"Devon / Blanco",p:[287004,323198,346289,441869,462523,504378,538930,631439,678299]},
-      {n:"Aspen",p:[300683,330687,362792,469499,491175,539604,577460,676506,734413]},
-      {n:"Finesse",p:[419395,461000,505431,652690,684666,751042,803453,940319,1020706]},
+      {n:"Irlanda",p:[245257,271148,292101,370035,388875,421243,451870,525158,563966]},
+      {n:"Devon / Blanco",p:[297049,334510,358409,457334,478711,522031,557793,653539,702039]},
+      {n:"Aspen",p:[311207,342261,375490,485931,508366,558490,597671,700184,760117]},
+      {n:"Finesse",p:[434074,477135,523121,675534,708629,777328,831574,973230,1056431]},
     ]},
     "Xtended Life":{sz:["80×190","90×190","100×190","130×190","140×190","150×190","160×200","180×200","200×200"],prods:[
-      {n:"XL",p:[300257,335016,363189,465819,484078,534588,570240,677064,726983]},
-      {n:"XL Advance",p:[401545,444930,485132,621973,652825,715046,762274,889066,963190]},
+      {n:"XL",p:[310766,346742,375901,482123,501021,553299,590198,700761,752427]},
+      {n:"XL Advance",p:[415599,460503,502112,643742,675674,740073,788954,920183,996902]},
     ]},
     "World Luxury":{sz:["80×190","90×190","100×190","130×190","140×190","150×190","160×200","180×200","200×200"],prods:[
-      {n:"Bradford 29cm",p:[373818,417621,453327,592147,608738,690462,714569,842288,887024]},
-      {n:"Kensington",p:[444737,491512,533316,680022,711828,767936,832931,982863,1056807]},
-      {n:"Kingsbury",p:[469748,528306,570979,737302,765706,839626,899142,1070936,1147275]},
-      {n:"Luxury Pocket",p:[522975,578915,630063,805881,844255,912594,984716,1150249,1243519]},
-      {n:"Brighton",p:[675072,739621,810041,1045682,1092159,1184836,1271226,1466809,1597383]},
+      {n:"Bradford 29cm",p:[386902,432238,469193,612872,630044,714628,739579,871768,918070]},
+      {n:"Kensington",p:[460303,508715,551982,703823,736742,794814,862084,1017263,1093795]},
+      {n:"Kingsbury",p:[486189,546797,590963,763108,792506,869013,930612,1108419,1187430]},
+      {n:"Luxury Pocket",p:[541279,599177,652115,834087,873804,944535,1019181,1190508,1287042]},
+      {n:"Brighton",p:[698700,765508,838392,1082281,1130385,1226305,1315719,1518147,1653291]},
     ]},
     "Express Confort":{sz:["80×190","90×190","100×190","130×190","140×190","150×190","160×200","180×200","200×200"],prods:[
-      {n:"G22 22cm",p:[206333,null,null,null,316195,null,368558,null,null]},
-      {n:"G24 24cm",p:[248512,null,null,null,362181,null,432454,null,null]},
-      {n:"Grand Comfort 28cm",p:[325190,364000,394735,512132,519779,598721,609414,702868,754246]},
-      {n:"Grand Pocket",p:[307571,343554,378385,463956,481621,520166,534838,606710,647681]},
+      {n:"G22 22cm",p:[213555,null,null,null,327262,null,381458,null,null]},
+      {n:"G24 24cm",p:[257210,null,null,null,374857,null,447590,null,null]},
+      {n:"Grand Comfort 28cm",p:[336572,376740,408551,530057,537971,619676,630743,727468,780645]},
+      {n:"Grand Pocket",p:[318336,355578,391628,480194,498478,538372,553557,627945,670350]},
     ]},
     "Sommiers KK":{sz:["80×190","90×190","100×190","130×190","140×190","150×190","160×200","180×200","200×200"],prods:[
-      {n:"Plegable King Koil",p:[137354,null,null,null,223710,null,null,null,null]},
-      {n:"Comfort Blanco-Gris",p:[156084,164010,175389,209096,214384,220232,320310,337297,361499]},
-      {n:"Signature",p:[179035,187859,200217,236851,242973,249670,367822,386631,412825]},
+      {n:"Plegable King Koil",p:[142161,null,null,null,231540,null,null,null,null]},
+      {n:"Comfort Blanco-Gris",p:[161547,169750,181528,216414,221887,227940,331521,349102,374151]},
+      {n:"Signature",p:[185301,194434,207225,245141,251477,258408,380696,400163,427274]},
     ]},
     "Almohadas Ultraplush":{mk:1.80,sz:["70","80","90"],prods:[
-      {n:"Ultraplush",p:[75242,84894,89377]},
+      {n:"Ultraplush",p:[77875,87865,92505]},
     ]},
   }},
   NATIVA:{label:"Nativa",c:"#1a6b3c",bg:"#e1f5ee",t:"#04342c",cats:{
     "Almohadas Visco":{mk:1.80,sz:["Única"],prods:[
-      {n:"MEMORY Compacta Med 70×13×35",p:[49157]},
-      {n:"VISCO DOS PREMIUM 65×12×40",p:[44572]},
-      {n:"VISCO DOS PREMIUM 80×12×40",p:[53874]},
-      {n:"TOUCH Compacta Med 60×13×35",p:[25415]},
-      {n:"TOUCH Compacta Large 70×13×35",p:[29348]},
-      {n:"TOUCH Cervical Med 60×13×35",p:[27320]},
-      {n:"TOUCH Cervical Large 70×13×35",p:[31253]},
-      {n:"TOUCH Cloud 70×14×40",p:[15951]},
+      {n:"MEMORY Compacta Med 70×13×35",p:[50877]},
+      {n:"VISCO DOS PREMIUM 65×12×40",p:[46132]},
+      {n:"VISCO DOS PREMIUM 80×12×40",p:[55760]},
+      {n:"TOUCH Compacta Med 60×13×35",p:[26305]},
+      {n:"TOUCH Compacta Large 70×13×35",p:[30375]},
+      {n:"TOUCH Cervical Med 60×13×35",p:[28276]},
+      {n:"TOUCH Cervical Large 70×13×35",p:[32347]},
+      {n:"TOUCH Cloud 70×14×40",p:[16509]},
     ]},
     "Almohadas Espuma":{mk:1.80,sz:["Única"],prods:[
-      {n:"SUPPORT Compacta Med 70×13×35",p:[18477]},
-      {n:"SUPPORT Compacta Med 80×13×35",p:[20813]},
-      {n:"ECO Compacta Med 70×13×35",p:[13245]},
-      {n:"ECO Cervical 65×13×35",p:[17673]},
-      {n:"ECO Comodín",p:[17001]},
+      {n:"SUPPORT Compacta Med 70×13×35",p:[19124]},
+      {n:"SUPPORT Compacta Med 80×13×35",p:[21541]},
+      {n:"ECO Compacta Med 70×13×35",p:[13709]},
+      {n:"ECO Cervical 65×13×35",p:[18292]},
+      {n:"ECO Comodín",p:[17596]},
     ]},
     "Almohadas Fibra":{mk:1.80,sz:["Única"],prods:[
-      {n:"GEMA 70×40",p:[14336]},{n:"GEMA 80×40",p:[17252]},
-      {n:"ARMONIA 70×40",p:[13442]},{n:"ARMONIA 80×40",p:[16528]},
-      {n:"EFECTO PLUMA 70×40",p:[15088]},{n:"EFECTO PLUMA 80×40",p:[17857]},
-      {n:"EFECTO PLUMA 90×40",p:[20197]},{n:"FIBER 70×40",p:[13238]},
+      {n:"GEMA 70×40",p:[14838]},{n:"GEMA 80×40",p:[17856]},
+      {n:"ARMONIA 70×40",p:[13912]},{n:"ARMONIA 80×40",p:[17106]},
+      {n:"EFECTO PLUMA 70×40",p:[15616]},{n:"EFECTO PLUMA 80×40",p:[18482]},
+      {n:"EFECTO PLUMA 90×40",p:[20904]},{n:"FIBER 70×40",p:[13701]},
     ]},
     "Cubre Colchones":{sz:["80×190","90×190","100×190","130×190","140×190","150×190","160×200","180×200","200×200"],prods:[
       {n:"Protector A+ Impermeable",p:[52175,52992,53811,56309,57085,87994,92674,94311,95948]},
@@ -818,17 +820,17 @@ const DATA={
   }},
   MUSSA:{label:"Mussa",c:"#5b3a9e",bg:"#eeedfe",t:"#26215c",cats:{
     "Bicama Urania Resorte":{sz:["90×190","100×200"],prods:[
-      {n:"Eco Cuero (Crudo-Marrón-Negro)",p:[436864,478430]},
-      {n:"Matelaseado Chenille (Tostado-Choco-Negro)",p:[400557,438164]},
-      {n:"Matelaseado Jackard (Blanco)",p:[371528,407099]},
+      {n:"Eco Cuero (Crudo-Marrón-Negro)",p:[452154,495175]},
+      {n:"Matelaseado Chenille (Tostado-Choco-Negro)",p:[414576,453500]},
+      {n:"Matelaseado Jackard (Blanco)",p:[384531,421347]},
     ]},
     "Sommier Mileto":{sz:["80×200","90×200","100×200","140×190"],prods:[
-      {n:"Eco Cuero (Crudo-Choco-Negro)",p:[157968,165505,176605,212389]},
+      {n:"Eco Cuero (Crudo-Choco-Negro)",p:[163497,171298,182786,219823]},
     ]},
     "Respaldo Ellis/Esparta/Milos/Rodas":{sz:["80×100","80×160","80×200"],prods:[
-      {n:"Eco Cuero D (Crudo-Choco-Negro)",p:[109869,136949,179069]},
-      {n:"Eco Cuero E Cuerotex (Beige-Choco-Cemento)",p:[140257,174455,228073]},
-      {n:"Chenille L Alpha (Gris-Lino-Sepia-Azul)",p:[106945,137428,177414]},
+      {n:"Eco Cuero D (Crudo-Choco-Negro)",p:[113714,141742,185336]},
+      {n:"Eco Cuero E Cuerotex (Beige-Choco-Cemento)",p:[145166,180561,236056]},
+      {n:"Chenille L Alpha (Gris-Lino-Sepia-Azul)",p:[110688,142238,183623]},
     ]},
   }},
   RESPALDOS:{label:"Respaldos",c:"#6b4f3a",bg:"#f5efe9",t:"#3b2a1d",d:1,mk:1.70,cats:{
@@ -848,8 +850,8 @@ const DATA={
       {n:"Respaldo Capitoné entachado doble",p:[140783,147548,158913,165874,174435,182026,190194,200155,208954,218914,227475,234674,243235]}
     ]},
   }},
-  CANNON:{label:"Cannon",c:"#c2561e",bg:"#fdeee5",t:"#5c2409",d:0.729,ivaInc:1.21,cats:{
-    "Clásico s/desc":{d:1,sz:["80×190","90×190","100×190","130×190","140×190","150×190","100×200","160×200","180×200","200×200"],prods:[
+  CANNON:{label:"Cannon",c:"#c2561e",bg:"#fdeee5",t:"#5c2409",d:0.6561,ivaInc:1.21,cats:{
+    "Clásico":{d:0.9,sz:["80×190","90×190","100×190","130×190","140×190","150×190","100×200","160×200","180×200","200×200"],prods:[
       {n:"Clásico 11",p:[78000,null,null,null,null,null,null,null,null,null]},
       {n:"Clásico 13",p:[83304,null,null,null,null,null,null,null,null,null]},
       {n:"Clásico 17",p:[109200,null,142272,null,192400,null,null,null,null,null]},
@@ -857,8 +859,8 @@ const DATA={
       {n:"Clásico Plus 17",p:[125736,null,null,null,null,null,null,null,null,null]},
     ]},
     "Espuma":{sz:["80×190","90×190","100×190","130×190","140×190","150×190","100×200","160×200","180×200","200×200"],prods:[
-      {n:"Tropical 14 BM",p:[149552,165298,182031,null,null,null,null,null,null,null]},
-      {n:"Tropical 18 BM",p:[196416,201294,221073,295474,316238,null,null,null,null,null]},
+      {n:"Tropical 14 BM",d:0.729,p:[149552,165298,182031,null,null,null,null,null,null,null]},
+      {n:"Tropical 18 BM",d:0.729,p:[196416,201294,221073,295474,316238,null,null,null,null,null]},
       {n:"S. Lujo 20 TM",x:0.85,p:[282422,323492,356450,441631,475093,null,null,null,null,null]},
       {n:"Princess 20 TM",p:[243886,270252,300227,382824,410710,null,null,null,null,null]},
       {n:"Princess 23 TM",x:0.85,p:[295096,325520,359998,457857,490814,null,null,null,null,null]},
@@ -874,14 +876,14 @@ const DATA={
       {n:"Doral 27 TM",p:[412880,451235,482664,609752,678080,null,588328,885352,null,null]},
       {n:"Doral Pillow 33 TM",p:[null,null,null,null,832624,889907,null,1047280,1060107,1157010]},
       {n:"Sublime Euro Pillow 35 TM",p:[null,null,null,null,1152299,null,null,1340633,1535415,1732120]},
-      {n:"Compac Plus Pocket 25cm",p:[437705,null,null,null,623969,null,null,726024,null,null]},
+      {n:"Compac Plus Pocket 25cm (s/desc)",d:1,p:[437705,null,null,null,623969,null,null,726024,null,null]},
     ]},
-    "Bases Sommier":{x:0.9*0.85,sz:["80×190","90×190","100×190","130×190","140×190","150×190","160×200","180×200","200×200"],prods:[
+    "Bases Sommier":{x:0.85,sz:["80×190","90×190","100×190","130×190","140×190","150×190","160×200","180×200","200×200"],prods:[
       {n:"Base Gris / Chocolate",p:[192046,204849,216658,273303,310775,333852,417464,461760,474600]},
       {n:"Base Gris Sábana",p:[182452,194604,205823,259638,295237,null,null,null,null]},
       {n:"Base Sublime",p:[null,null,null,null,337106,null,573352,602936,652192]},
     ]},
-    "Almohadas Cannon s/desc":{mk:1.80,d:1,sz:["Única"],prods:[
+    "Almohadas Cannon":{mk:1.80,d:0.729,sz:["Única"],prods:[
       {n:"Platino 70×40",p:[20240]},
       {n:"Platino 80×40",p:[21232]},
       {n:"Platino 90×40",p:[27161]},
@@ -906,7 +908,7 @@ const DATA={
     "Skin Top s/desc":{d:1,sz:["190×160","190×180","190×200"],prods:[
       {n:"Skin Top Jackard (para unir)",p:[142480,155480,158080]},
     ]},
-    "Línea Mascotas s/desc":{d:1,sz:["Única"],prods:[
+    "Línea Mascotas":{d:0.729,sz:["Única"],prods:[
       {n:"Mascotas Pequeño 55×49×14",p:[221680]},
       {n:"Mascotas Mediano 75×64×14",p:[246313]},
       {n:"Mascotas Grande 105×79×14",p:[325890]},
